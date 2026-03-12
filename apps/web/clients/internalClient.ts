@@ -1,11 +1,20 @@
-import { PlatformAccessToken, PlatformUserCreateInput, PlatformUser } from '@enterprise-commerce/core/platform/types';
+import { PlatformAccessToken, PlatformUser, PlatformUserCreateInput } from '@enterprise-commerce/core/platform/types';
 import axios from 'axios';
 import { Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 
 const registerUser = async (input: PlatformUserCreateInput): Promise<Pick<PlatformUser, "id"> | undefined | null> => {
   // ToDo: Implement the registerUser function
-  return null
+  try{
+    const {data} = await axios.post('http://localhost:3001/register',{
+      email: input.email,
+      password: input.password
+    });
+    return data
+  }catch(error){
+    console.error(error);
+    return null
+  }
 };
 
 const loginUser = async (input: PlatformUserCreateInput) => {
